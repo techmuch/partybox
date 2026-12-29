@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept C — Split-Stage Library Wall + Sticky Inspector | PartyBox</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <style>
+    body {
+      height: 100vh;
+      overflow: hidden;
+    }
+    .wall-shell {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0.78rem 1.4rem 3.4rem;
+      gap: 0.7rem;
+      background:
+        radial-gradient(ellipse at 78% 28%, color-mix(in srgb, var(--hero-accent) 26%, transparent), transparent 56%),
+        linear-gradient(180deg, #070a12 0%, #05070c 100%);
+    }
+
+    /* Crisp Single-Line Console Topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      flex-shrink: 0;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.16rem;
+      letter-spacing: 0.2em;
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+    .filter-strip {
+      display: flex;
+      gap: 3px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(11, 16, 26, 0.86);
+      border: 1px solid var(--border);
+    }
+    .filter-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.32rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .filter-pill.active {
+      background: var(--hero-accent);
+      color: #06090e;
+    }
+    .hud-right {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    /* Asymmetric 62% / 38% Split Stage */
+    .split-stage {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.62fr) minmax(380px, 1fr);
+      gap: 1.15rem;
+    }
+
+    /* Left: Scrollable Visual Game Wall (Shows 9-12 Covers Simultaneously!) */
+    .wall-pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      gap: 0.5rem;
+    }
+    .wall-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--amber);
+      letter-spacing: 0.12em;
+      padding: 0 0.2rem;
+    }
+    .wall-grid-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.25rem 0.45rem 3.5rem 0.15rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: max-content;
+      gap: 0.72rem;
+      align-content: start;
+    }
+    .wall-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(12, 18, 29, 0.94);
+      border: 2px solid var(--border);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .wall-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .wall-card.focused {
+      border-color: var(--card-accent, var(--amber));
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.72), 0 0 0 2px color-mix(in srgb, var(--card-accent) 48%, transparent);
+    }
+    .wall-card.no-fit {
+      opacity: 0.58;
+    }
+    .wall-card img {
+      width: 100%;
+      height: 126px;
+      flex-shrink: 0;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+    }
+    .wall-fit-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(5, 8, 14, 0.86);
+      border: 1px solid rgba(16, 185, 129, 0.6);
+      color: #6ee7b7;
+    }
+    .wall-fit-dot.warn {
+      border-color: rgba(245, 158, 11, 0.65);
+      color: var(--amber-bright);
+    }
+    .wall-card-foot {
+      width: 100%;
+      flex-shrink: 0;
+      padding: 0.45rem 0.62rem 0.5rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+    .wall-card-foot strong {
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wall-card-foot span {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Right: Sticky Live Game Inspector + Integrated Join QR Strip */
+    .inspector-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-height: 0;
+    }
+    .inspector-card {
+      flex: 1;
+      min-height: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(11, 16, 27, 0.92);
+      border: 1.5px solid color-mix(in srgb, var(--hero-accent) 55%, var(--border));
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+    }
+    .inspector-hero-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .inspector-body {
+      flex: 1;
+      padding: 1rem 1.15rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      overflow-y: auto;
+    }
+    .inspector-body h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+    }
+    .inspector-tagline {
+      margin: 0;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--amber-bright);
+    }
+    .inspector-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--text-soft);
+    }
+    .champ-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.75rem;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.78rem;
+    }
+    .inspector-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-top: 0.45rem;
+    }
+    .inspector-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    /* Compact Bottom Party QR + Roster Strip inside Right Column */
+    .party-strip {
+      padding: 0.72rem 0.9rem;
+      border-radius: 16px;
+      background: rgba(11, 16, 27, 0.94);
+      border: 1px solid var(--border-brass);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-shrink: 0;
+    }
+    .party-strip-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .party-code-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+    }
+    .party-code-row strong {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      letter-spacing: 0.2em;
+      color: var(--amber-bright);
+    }
+    .party-code-row span {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--emerald-bright);
+    }
+    .roster-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .roster-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .roster-tag.host {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--amber-bright);
+    }
+  </style>
+</head>
+<body>
+  <div class="wall-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="pb-logo-badge">PB</div>
+        <div>
+          <div class="brand-title">PARTYBOX</div>
+          <div class="brand-sub">CONCEPT C · SPLIT-STAGE LIBRARY WALL</div>
+        </div>
+        <span class="pill amber">PARTY FNSK</span>
+        <span class="pill emerald">5 PLAYERS · HOST: DAVID</span>
+      </div>
+
+      <nav class="filter-strip" id="filterStrip" data-requirement="REQ-DISCO-02"></nav>
+
+      <div class="hud-right">
+        <button type="button" class="btn-hud" id="surpriseBtn" data-requirement="REQ-SURPRISE-08">🎲 Surprise Us</button>
+        <button type="button" class="btn-hud" onclick="alert('Opens Hall of Fame TV Overlay')" data-requirement="REQ-HOF-06">🏆 Top Players</button>
+        <button type="button" class="btn-hud" id="audioBtn" data-requirement="REQ-AUDIO-07">🔊 75%</button>
+      </div>
+    </header>
+
+    <main class="split-stage">
+      <!-- Left 62%: Scrollable 3-Column Visual Library Wall -->
+      <section class="wall-pane" data-requirement="REQ-SCALE-01">
+        <div class="wall-meta-bar">
+          <span id="wallHeaderLabel">ALL GAMES (16) · SCROLLABLE LIBRARY WALL</span>
+          <span style="color:var(--text-muted)">Navigate with Host Phone Remote · Tap any card to inspect</span>
+        </div>
+        <div class="wall-grid-scroll" id="wallGrid"></div>
+      </section>
+
+      <!-- Right 38%: Sticky Live Game Inspector + Persistent QR Dock -->
+      <aside class="inspector-col">
+        <section class="inspector-card" id="inspectorCard" data-requirement="REQ-HERO-03"></section>
+
+        <section class="party-strip" data-requirement="REQ-JOIN-05">
+          <div class="qr-box" id="qrSlot"></div>
+          <div class="party-strip-info">
+            <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--amber);font-weight:800;letter-spacing:0.12em">SCAN ONCE TO JOIN &amp; CONTROL TV</div>
+            <div class="party-code-row">
+              <strong>FNSK</strong>
+              <span>172.20.12.68:8080/join/FNSK</span>
+            </div>
+            <div class="roster-inline" id="rosterInline"></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="games-data.js"></script>
+  <script src="coordination.js"></script>
+  <script>
+    let activeFilter = 'all';
+    let focusedId = 'cancelhearts';
+    let muted = false;
+
+    document.getElementById('qrSlot').innerHTML = window.PARTYBOX_QR_SVG.replace('<svg ', '<svg width="74" height="74" ');
+    document.getElementById('rosterInline').innerHTML = window.PARTYBOX_PLAYERS.map(p =>
+      `<span class="roster-tag ${p.isHost ? 'host' : ''}">${p.name}${p.isHost ? ' 👑' : ''}</span>`
+    ).join('');
+
+    function render() {
+      const list = window.filterPartyGames(activeFilter, 5);
+      if (!list.some(g => g.id === focusedId) && list.length) focusedId = list[0].id;
+      const game = list.find(g => g.id === focusedId) || window.PARTYBOX_GAMES[0];
+
+      document.documentElement.style.setProperty('--hero-accent', game.accent);
+
+      // Filters
+      document.getElementById('filterStrip').innerHTML = window.PARTYBOX_CATEGORIES.map(c => `
+        <button type="button" class="filter-pill ${activeFilter === c.id ? 'active' : ''}" onclick="setFilter('${c.id}')">${c.label}</button>
+      `).join('');
+
+      document.getElementById('wallHeaderLabel').textContent =
+        `GAME LIBRARY (${list.length} OF ${window.PARTYBOX_GAMES.length}) · 9+ VISIBLE AT ONCE, SCROLLS TO 50+`;
+
+      // 3-Column Game Wall
+      document.getElementById('wallGrid').innerHTML = list.map(g => {
+        const fits = 5 >= g.minPlayers && 5 <= g.maxPlayers;
+        return `
+          <button type="button" class="wall-card ${g.id === game.id ? 'focused' : ''} ${fits ? '' : 'no-fit'}"
+                  style="--card-accent:${g.accent}" onclick="focusGame('${g.id}')">
+            <img src="${g.cover}" alt="${g.title}" />
+            <span class="wall-fit-dot ${fits ? '' : 'warn'}">${fits ? '✓ 5p' : `${g.minPlayers}–${g.maxPlayers}p`}</span>
+            <div class="wall-card-foot">
+              <strong>${g.title}</strong>
+              <span>${g.duration}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Sticky Right Inspector
+      const fits = 5 >= game.minPlayers && 5 <= game.maxPlayers;
+      document.getElementById('inspectorCard').innerHTML = `
+        <img src="${game.cover}" alt="${game.title}" class="inspector-hero-img" />
+        <div class="inspector-body">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+            <span class="pill accent">${game.minPlayers}–${game.maxPlayers} PLAYERS</span>
+            <span class="pill">${game.duration}</span>
+            <span class="pill ${fits ? 'emerald' : 'amber'}">${fits ? '✓ Ready for 5p' : `Max ${game.maxPlayers}p`}</span>
+          </div>
+          <h1>${game.title}</h1>
+          <p class="inspector-tagline">${game.tagline}</p>
+          <p class="inspector-desc">${game.description}</p>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            ${game.tags.map(t => `<span class="pill">${t}</span>`).join('')}
+          </div>
+          <div class="champ-strip" data-requirement="REQ-HOF-06">
+            <span>🏆 <strong>${game.title} Champion</strong></span>
+            <strong style="color:var(--amber-bright);font-family:var(--font-mono)">
+              ${game.champ ? `${game.champ.name} · ${game.champ.wins}W (${game.champ.rate})` : 'Unclaimed Crown'}
+            </strong>
+          </div>
+          <div class="inspector-actions" data-requirement="REQ-ZERO-04">
+            <button type="button" class="btn btn-primary" style="width:100%;padding:0.82rem" onclick="alert('Launching ${game.title} Lobby!')">
+              PLAY ${game.title} ▸
+            </button>
+            <div class="inspector-secondary-row">
+              <button type="button" class="btn" onclick="alert('How to Play: ${game.title}')">📖 How to Play</button>
+              <button type="button" class="btn" onclick="alert('Leaderboard for ${game.title}')">🏆 Leaderboard</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setFilter(cat) { activeFilter = cat; render(); }
+    function focusGame(id) { focusedId = id; render(); }
+
+    document.getElementById('surpriseBtn').onclick = () => {
+      const list = window.filterPartyGames('fits', 5);
+      activeFilter = 'fits';
+      focusedId = list[Math.floor(Math.random() * list.length)].id;
+      render();
+      const el = document.querySelector('.wall-card.focused');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    document.getElementById('audioBtn').onclick = (e) => {
+      muted = !muted;
+      e.target.textContent = muted ? '🔇 Muted' : '🔊 75%';
+    };
+
+    render();
+  </script>
+</body>
+</html>

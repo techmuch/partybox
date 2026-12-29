@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="wtDeskBg" cx="50%" cy="42%" r="74%">
+      <stop offset="0%" stop-color="#0d2320"/>
+      <stop offset="52%" stop-color="#091118"/>
+      <stop offset="100%" stop-color="#04070b"/>
+    </radialGradient>
+    <radialGradient id="wtLeftAmber" cx="10%" cy="20%" r="42%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wtRightEm" cx="90%" cy="20%" r="42%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="wtGridPat" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#10b981" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#wtDeskBg)"/>
+  <rect width="1920" height="1080" fill="url(#wtGridPat)"/>
+  <rect width="1920" height="1080" fill="url(#wtLeftAmber)"/>
+  <rect width="1920" height="1080" fill="url(#wtRightEm)"/>
+  <!-- Faint analog signal traces -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M0 940 Q240 880, 480 940 T960 940 T1440 940 T1920 940" stroke="#10b981" stroke-opacity="0.1" stroke-width="2.5"/>
+    <path d="M0 975 Q240 1030, 480 975 T960 975 T1440 975 T1920 975" stroke="#f59e0b" stroke-opacity="0.09" stroke-width="2"/>
+  </g>
+</svg>

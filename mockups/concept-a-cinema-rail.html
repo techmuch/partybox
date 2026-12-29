@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept A — Cinematic Horizontal Rail | PartyBox</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <style>
+    body {
+      height: 100vh;
+      overflow: hidden;
+    }
+    .cinema-root {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 1rem 1.8rem 1.25rem;
+      gap: 0.9rem;
+      overflow: hidden;
+    }
+    .cinema-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 26% 36%, color-mix(in srgb, var(--hero-accent) 30%, transparent), transparent 60%),
+        radial-gradient(ellipse at 82% 20%, rgba(14, 165, 233, 0.14), transparent 52%),
+        linear-gradient(180deg, #090d16 0%, #060911 58%, #04060b 100%);
+      transition: background 0.45s ease;
+    }
+    .cinema-bg-art {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.22;
+      filter: blur(22px) saturate(1.3);
+      transform: scale(1.08);
+      transition: background-image 0.4s ease;
+      pointer-events: none;
+    }
+    .topbar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.2rem;
+      letter-spacing: 0.2em;
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+    .filter-strip {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(10, 15, 24, 0.8);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .filter-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .filter-pill.active {
+      background: var(--hero-accent);
+      color: #070a10;
+    }
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Main Hero Stage */
+    .hero-stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 270px;
+      gap: 1.8rem;
+      align-items: center;
+      min-height: 0;
+    }
+    .spotlight {
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+    .spotlight-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 4.8vw, 4.2rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      text-shadow: 0 14px 44px rgba(0, 0, 0, 0.65);
+    }
+    .spotlight-tagline {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--amber-bright);
+    }
+    .spotlight-desc {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--text-soft);
+      max-width: 62ch;
+    }
+    .spotlight-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .spotlight-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.35rem;
+    }
+    .btn-xl {
+      padding: 0.85rem 1.7rem;
+      font-size: 1rem;
+      border-radius: 14px;
+    }
+
+    /* Compact Persistent QR Dock */
+    .qr-dock {
+      padding: 1rem 1.05rem;
+      border-radius: 20px;
+      background: rgba(10, 15, 25, 0.86);
+      border: 1px solid var(--border-brass);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.48rem;
+      text-align: center;
+    }
+    .qr-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--amber);
+    }
+    .qr-code-text {
+      font-family: var(--font-mono);
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: 0.28em;
+      padding-left: 0.28em;
+      color: var(--amber-bright);
+    }
+    .qr-url {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--emerald-bright);
+    }
+    .roster-chips {
+      width: 100%;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.32rem;
+    }
+    .player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.22rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .player-chip.host {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.16);
+    }
+    .avatar-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      font-size: 8px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      color: #06090e;
+    }
+
+    /* Bottom Infinite Horizontal Rail */
+    .rail-section {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding-bottom: 1.8rem;
+    }
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+    .rail-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--amber);
+    }
+    .rail-arrows {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .rail-viewport {
+      position: relative;
+      display: flex;
+      gap: 0.85rem;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 0.45rem 0.25rem 0.5rem;
+      scrollbar-width: none;
+    }
+    .rail-viewport::-webkit-scrollbar { display: none; }
+    .rail-card {
+      flex: 0 0 248px;
+      border-radius: 15px;
+      overflow: hidden;
+      background: rgba(12, 18, 29, 0.94);
+      border: 2px solid var(--border);
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .rail-card:hover {
+      transform: translateY(-4px);
+    }
+    .rail-card.focused {
+      border-color: var(--card-accent, var(--amber));
+      transform: translateY(-7px) scale(1.03);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), 0 0 0 2px color-mix(in srgb, var(--card-accent, #f59e0b) 45%, transparent);
+    }
+    .rail-card img {
+      width: 100%;
+      height: 132px;
+      object-fit: cover;
+      display: block;
+    }
+    .rail-card-foot {
+      padding: 0.5rem 0.7rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .rail-card-foot strong {
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rail-card-foot span {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--emerald-bright);
+      white-space: nowrap;
+    }
+    .rail-card-foot span.warn {
+      color: var(--amber-bright);
+    }
+    .rail-progress {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .pip {
+      width: 16px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      transition: all 0.2s ease;
+    }
+    .pip.active {
+      width: 34px;
+      background: var(--hero-accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="cinema-bg"></div>
+  <div class="cinema-bg-art" id="bgArt"></div>
+
+  <div class="cinema-root">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="pb-logo-badge">PB</div>
+        <div>
+          <div class="brand-title">PARTYBOX</div>
+          <div class="brand-sub">CONCEPT A · CINEMATIC HORIZONTAL RAIL</div>
+        </div>
+        <span class="pill amber">PARTY FNSK</span>
+        <span class="pill emerald">5 IN PARTY · HOST: DAVID</span>
+      </div>
+
+      <nav class="filter-strip" id="filterStrip" data-requirement="REQ-DISCO-02"></nav>
+
+      <div class="hud-actions">
+        <button type="button" class="btn-hud" id="surpriseBtn" data-requirement="REQ-SURPRISE-08">🎲 Surprise Us</button>
+        <button type="button" class="btn-hud" id="hofBtn" data-requirement="REQ-HOF-06">🏆 Top Players</button>
+        <button type="button" class="btn-hud" id="audioBtn" data-requirement="REQ-AUDIO-07">🔊 75%</button>
+      </div>
+    </header>
+
+    <main class="hero-stage">
+      <section class="spotlight" id="spotlight" data-requirement="REQ-HERO-03"></section>
+
+      <aside class="qr-dock" data-requirement="REQ-JOIN-05">
+        <div class="qr-kicker">SCAN ONCE TO JOIN &amp; CONTROL TV</div>
+        <div class="qr-box" id="qrSlot"></div>
+        <div class="qr-code-text">FNSK</div>
+        <div class="qr-url">http://172.20.12.68:8080/join/FNSK</div>
+        <div class="roster-chips" id="rosterChips"></div>
+      </aside>
+    </main>
+
+    <section class="rail-section" data-requirement="REQ-SCALE-01">
+      <div class="rail-head">
+        <div class="rail-title">
+          <span id="railCountLabel">LIBRARY (16 GAMES)</span>
+          <span class="pill" id="indexPill">1 / 16</span>
+        </div>
+        <div class="rail-progress" id="railPips"></div>
+        <div class="rail-arrows" data-requirement="REQ-ZERO-04">
+          <button type="button" class="btn-hud" id="prevBtn">◀ Prev</button>
+          <button type="button" class="btn-hud" id="nextBtn">Next ▶</button>
+        </div>
+      </div>
+      <div class="rail-viewport" id="railViewport"></div>
+    </section>
+  </div>
+
+  <!-- Hall of Fame Modal -->
+  <div class="modal-backdrop" id="hofModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <div>
+          <div class="qr-kicker">PERSISTENT LIVING-ROOM LEADERBOARD</div>
+          <h2 style="margin:0.2rem 0 0;font-family:var(--font-display)">🏆 PartyBox Hall of Fame</h2>
+        </div>
+        <button type="button" class="btn-hud" onclick="document.getElementById('hofModal').classList.remove('open')">✕ Close</button>
+      </div>
+      <p style="color:var(--text-soft);margin-top:0">Top winning players across all 16 PartyBox titles (42 matches recorded).</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;">
+        <div style="padding:1rem;border-radius:14px;background:rgba(245,158,11,0.14);border:1px solid #f59e0b;text-align:center;">
+          <div style="font-size:1.6rem">🥇</div><strong>Elena</strong><div style="color:#fde047;font-weight:900;font-family:var(--font-mono)">14 WINS · 68%</div>
+        </div>
+        <div style="padding:1rem;border-radius:14px;background:rgba(148,163,184,0.12);border:1px solid var(--border);text-align:center;">
+          <div style="font-size:1.6rem">🥈</div><strong>David</strong><div style="color:#fff;font-weight:900;font-family:var(--font-mono)">12 WINS · 60%</div>
+        </div>
+        <div style="padding:1rem;border-radius:14px;background:rgba(251,146,60,0.12);border:1px solid rgba(251,146,60,0.45);text-align:center;">
+          <div style="font-size:1.6rem">🥉</div><strong>Maya</strong><div style="color:#fed7aa;font-weight:900;font-family:var(--font-mono)">11 WINS · 64%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="games-data.js"></script>
+  <script src="coordination.js"></script>
+  <script>
+    let activeFilter = 'all';
+    let focusedId = 'cancelhearts';
+    let muted = false;
+
+    document.getElementById('qrSlot').innerHTML = window.PARTYBOX_QR_SVG.replace('<svg ', '<svg width="116" height="116" ');
+    document.getElementById('rosterChips').innerHTML = window.PARTYBOX_PLAYERS.map(p => `
+      <span class="player-chip ${p.isHost ? 'host' : ''}">
+        <span class="avatar-dot" style="background:${p.color}">${p.initials}</span>
+        ${p.name}${p.isHost ? ' 👑' : ''}
+      </span>
+    `).join('');
+
+    function render() {
+      const list = window.filterPartyGames(activeFilter, 5);
+      let idx = list.findIndex(g => g.id === focusedId);
+      if (idx < 0 && list.length) { idx = 0; focusedId = list[0].id; }
+      const game = list[idx] || window.PARTYBOX_GAMES[0];
+
+      document.documentElement.style.setProperty('--hero-accent', game.accent);
+      document.getElementById('bgArt').style.backgroundImage = `url("${game.cover}")`;
+
+      // Filters
+      document.getElementById('filterStrip').innerHTML = window.PARTYBOX_CATEGORIES.map(c => `
+        <button type="button" class="filter-pill ${activeFilter === c.id ? 'active' : ''}" onclick="setFilter('${c.id}')">${c.label}</button>
+      `).join('');
+
+      // Spotlight
+      const fits = 5 >= game.minPlayers && 5 <= game.maxPlayers;
+      document.getElementById('spotlight').innerHTML = `
+        <div class="spotlight-meta">
+          <span class="pill accent">${game.minPlayers}–${game.maxPlayers} PLAYERS</span>
+          <span class="pill">${game.duration}</span>
+          ${game.tags.map(t => `<span class="pill">${t}</span>`).join('')}
+          ${game.status === 'concept' ? '<span class="pill amber">UPCOMING EXPANSION</span>' : ''}
+        </div>
+        <h1 class="spotlight-title">${game.title}</h1>
+        <p class="spotlight-tagline">${game.tagline}</p>
+        <p class="spotlight-desc">${game.description}</p>
+        <div>
+          <span class="pill ${fits ? 'emerald' : 'amber'}">
+            ${fits ? '✓ Ready for your 5-player living-room group!' : `Max ${game.maxPlayers} players (currently 5 in party)`}
+          </span>
+        </div>
+        <div class="spotlight-cta">
+          <button type="button" class="btn btn-primary btn-xl" onclick="alert('Launching ${game.title} Lobby for 5 players!')">PLAY ${game.title} ▸</button>
+          <button type="button" class="btn" onclick="alert('How to Play overlay for ${game.title}')">How to Play</button>
+          <button type="button" class="btn" onclick="document.getElementById('hofModal').classList.add('open')">🏆 ${game.champ ? `Champ: ${game.champ.name} (${game.champ.wins}W)` : 'Leaderboard'}</button>
+        </div>
+      `;
+
+      // Rail header & pips
+      document.getElementById('railCountLabel').textContent = `HORIZONTAL GAME RAIL (${list.length} OF ${window.PARTYBOX_GAMES.length})`;
+      document.getElementById('indexPill').textContent = `${idx + 1} / ${list.length}`;
+      document.getElementById('railPips').innerHTML = list.map((g, i) => `<span class="pip ${i === idx ? 'active' : ''}"></span>`).join('');
+
+      // Horizontal Rail Cards
+      const vp = document.getElementById('railViewport');
+      vp.innerHTML = list.map(g => {
+        const gFits = 5 >= g.minPlayers && 5 <= g.maxPlayers;
+        return `
+          <button type="button" class="rail-card ${g.id === game.id ? 'focused' : ''}" data-id="${g.id}" style="--card-accent:${g.accent}" onclick="focusGame('${g.id}')">
+            <img src="${g.cover}" alt="${g.title}" />
+            <div class="rail-card-foot">
+              <strong>${g.title}</strong>
+              <span class="${gFits ? '' : 'warn'}">${g.minPlayers}–${g.maxPlayers}p · ${g.duration}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const activeEl = vp.querySelector('.rail-card.focused');
+      if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    function setFilter(cat) { activeFilter = cat; render(); }
+    function focusGame(id) { focusedId = id; render(); }
+    function stepFocus(delta) {
+      const list = window.filterPartyGames(activeFilter, 5);
+      if (!list.length) return;
+      const cur = list.findIndex(g => g.id === focusedId);
+      const next = (cur + delta + list.length) % list.length;
+      focusedId = list[next].id;
+      render();
+    }
+
+    document.getElementById('prevBtn').onclick = () => stepFocus(-1);
+    document.getElementById('nextBtn').onclick = () => stepFocus(1);
+    document.getElementById('hofBtn').onclick = () => document.getElementById('hofModal').classList.add('open');
+    document.getElementById('audioBtn').onclick = (e) => {
+      muted = !muted;
+      e.target.textContent = muted ? '🔇 Muted' : '🔊 75%';
+    };
+    document.getElementById('surpriseBtn').onclick = () => {
+      const list = window.filterPartyGames('fits', 5);
+      const pick = list[Math.floor(Math.random() * list.length)];
+      activeFilter = 'fits';
+      focusedId = pick.id;
+      render();
+    };
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') stepFocus(1);
+      if (e.key === 'ArrowLeft') stepFocus(-1);
+    });
+
+    render();
+  </script>
+</body>
+</html>

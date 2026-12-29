@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#0d4a38"/>
+      <stop offset="55%" stop-color="#07291f"/>
+      <stop offset="100%" stop-color="#04120e"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="winSlot" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#065f46" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="slotGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#103d2f" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#061e17" stop-opacity="0.95"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="480" height="300" fill="url(#bg)"/>
+
+  <!-- Subtle Art Deco spotlight rays -->
+  <g opacity="0.1" stroke="#fbbf24" stroke-width="1">
+    <line x1="240" y1="0" x2="40" y2="300"/>
+    <line x1="240" y1="0" x2="140" y2="300"/>
+    <line x1="240" y1="0" x2="240" y2="300"/>
+    <line x1="240" y1="0" x2="340" y2="300"/>
+    <line x1="240" y1="0" x2="440" y2="300"/>
+  </g>
+
+  <!-- Casino Mat Outer Gold Frame -->
+  <rect x="24" y="24" width="432" height="172" rx="16" fill="#062219" fill-opacity="0.82" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.75"/>
+  <rect x="30" y="30" width="420" height="160" rx="12" fill="none" stroke="#34d399" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Slot 0: ALL TOO HIGH (6:1) -->
+  <g transform="translate(38, 42)">
+    <rect width="74" height="136" rx="9" fill="#2a1218" stroke="#f43f5e" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text x="37" y="24" text-anchor="middle" fill="#fda4af" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="800" letter-spacing="0.8">ALL HIGH</text>
+    <rect x="14" y="34" width="46" height="22" rx="6" fill="#9f1239"/>
+    <text x="37" y="49" text-anchor="middle" fill="#fff1f2" font-family="system-ui, sans-serif" font-size="12" font-weight="900">6 : 1</text>
+    <text x="37" y="88" text-anchor="middle" fill="#fecdd3" font-family="system-ui, sans-serif" font-size="19" font-weight="900">&lt; MIN</text>
+    <!-- Mini poker chip -->
+    <circle cx="37" cy="116" r="10" fill="#e11d48" stroke="#fde68a" stroke-width="2" stroke-dasharray="3 2"/>
+  </g>
+
+  <!-- Slot 1: 3:1 -->
+  <g transform="translate(120, 42)">
+    <rect width="76" height="136" rx="9" fill="url(#slotGrad)" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.2"/>
+    <text x="38" y="24" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9" font-weight="700">MAYA</text>
+    <rect x="15" y="34" width="46" height="22" rx="6" fill="#0f5132"/>
+    <text x="38" y="49" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="12" font-weight="800">3 : 1</text>
+    <text x="38" y="89" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="22" font-weight="900">850</text>
+    <circle cx="30" cy="116" r="9" fill="#3b82f6" stroke="#fff" stroke-width="1.8" stroke-dasharray="3 2"/>
+  </g>
+
+  <!-- Slot 2: 2:1 WINNER (Highlighted!) -->
+  <g transform="translate(204, 38)">
+    <rect width="84" height="144" rx="10" fill="url(#winSlot)" stroke="url(#gold)" stroke-width="2.5" filter="url(#glow)"/>
+    <text x="42" y="23" text-anchor="middle" fill="#fef08a" font-family="system-ui, sans-serif" font-size="9" font-weight="900" letter-spacing="1">CLOSEST!</text>
+    <rect x="17" y="32" width="50" height="23" rx="6" fill="url(#gold)"/>
+    <text x="42" y="48" text-anchor="middle" fill="#1c1917" font-family="system-ui, sans-serif" font-size="13" font-weight="900">2 : 1</text>
+    <text x="42" y="88" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="900">1,050</text>
+    <!-- Stacked winning poker chips -->
+    <g transform="translate(24, 114)">
+      <ellipse cx="0" cy="6" rx="10" ry="6" fill="#d97706" stroke="#fef3c7" stroke-width="1.4"/>
+      <ellipse cx="0" cy="1" rx="10" ry="6" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.4"/>
+      <ellipse cx="0" cy="-4" rx="10" ry="6" fill="#fbbf24" stroke="#ffffff" stroke-width="1.4"/>
+    </g>
+    <g transform="translate(56, 117)">
+      <ellipse cx="0" cy="3" rx="10" ry="6" fill="#059669" stroke="#d1fae5" stroke-width="1.4"/>
+      <ellipse cx="0" cy="-2" rx="10" ry="6" fill="#10b981" stroke="#ffffff" stroke-width="1.4"/>
+    </g>
+  </g>
+
+  <!-- Slot 3: 3:1 -->
+  <g transform="translate(296, 42)">
+    <rect width="74" height="136" rx="9" fill="url(#slotGrad)" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.2"/>
+    <text x="37" y="24" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9" font-weight="700">DAVID</text>
+    <rect x="14" y="34" width="46" height="22" rx="6" fill="#0f5132"/>
+    <text x="37" y="49" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, sans-serif" font-size="12" font-weight="800">3 : 1</text>
+    <text x="37" y="89" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="21" font-weight="900">1,200</text>
+    <circle cx="37" cy="116" r="9" fill="#8b5cf6" stroke="#ede9fe" stroke-width="1.8" stroke-dasharray="3 2"/>
+  </g>
+
+  <!-- Slot 4: 4:1 -->
+  <g transform="translate(378, 42)">
+    <rect width="64" height="136" rx="9" fill="url(#slotGrad)" stroke="#34d399" stroke-opacity="0.3" stroke-width="1.2"/>
+    <text x="32" y="24" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9" font-weight="700">ROOK</text>
+    <rect x="9" y="34" width="46" height="22" rx="6" fill="#064e3b"/>
+    <text x="32" y="49" text-anchor="middle" fill="#fde68a" font-family="system-ui, sans-serif" font-size="12" font-weight="800">4 : 1</text>
+    <text x="32" y="89" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="18" font-weight="900">2,400</text>
+  </g>
+
+  <!-- Title Lockup -->
+  <text x="240" y="242" text-anchor="middle" fill="url(#gold)" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="900" letter-spacing="4">HIGH STAKES</text>
+  <text x="240" y="268" text-anchor="middle" fill="#a7f3d0" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.8" opacity="0.92">3–10 PLAYERS · BET THE MAT · DON'T GO OVER</text>
+</svg>

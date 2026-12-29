@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="lcStage" cx="50%" cy="22%" r="76%">
+      <stop offset="0%" stop-color="#2c2108"/>
+      <stop offset="48%" stop-color="#0d1121"/>
+      <stop offset="100%" stop-color="#05070e"/>
+    </radialGradient>
+    <linearGradient id="lcBeamA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lcBeamB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#lcStage)"/>
+  <polygon points="340,0 640,1080 40,1080" fill="url(#lcBeamB)"/>
+  <polygon points="960,0 1320,1080 600,1080" fill="url(#lcBeamA)"/>
+  <polygon points="1580,0 1880,1080 1280,1080" fill="url(#lcBeamB)"/>
+  <!-- Studio Floor Horizon Arc -->
+  <ellipse cx="960" cy="1050" rx="920" ry="180" fill="none" stroke="#eab308" stroke-opacity="0.16" stroke-width="3"/>
+  <ellipse cx="960" cy="1050" rx="740" ry="125" fill="none" stroke="#38bdf8" stroke-opacity="0.12" stroke-width="1.5" stroke-dasharray="10 12"/>
+</svg>

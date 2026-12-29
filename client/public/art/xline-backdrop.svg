@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="xlDesk" cx="50%" cy="38%" r="74%">
+      <stop offset="0%" stop-color="#1e1238"/>
+      <stop offset="52%" stop-color="#0b0b18"/>
+      <stop offset="100%" stop-color="#05060b"/>
+    </radialGradient>
+    <radialGradient id="xlViolet" cx="14%" cy="20%" r="42%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="xlGold" cx="86%" cy="80%" r="42%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="xlPat" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#8b5cf6" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#xlDesk)"/>
+  <rect width="1920" height="1080" fill="url(#xlPat)"/>
+  <rect width="1920" height="1080" fill="url(#xlViolet)"/>
+  <rect width="1920" height="1080" fill="url(#xlGold)"/>
+</svg>

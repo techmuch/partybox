@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept B — Sidebar Catalog + Smart Shelves | PartyBox</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <style>
+    body {
+      height: 100vh;
+      overflow: hidden;
+    }
+    .shell {
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      background:
+        radial-gradient(ellipse at 32% 14%, color-mix(in srgb, var(--hero-accent) 20%, transparent), transparent 55%),
+        #05070d;
+    }
+
+    /* Left Smart-TV Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1rem 0.95rem 1rem;
+      background: rgba(8, 12, 21, 0.94);
+      border-right: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      gap: 0.8rem;
+      overflow-y: auto;
+    }
+    .side-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.15rem 0.25rem;
+    }
+    .side-brand strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      letter-spacing: 0.18em;
+    }
+    .side-brand span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+    }
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .side-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      padding: 0.45rem 0.6rem 0.2rem;
+    }
+    .side-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      width: 100%;
+      padding: 0.56rem 0.72rem;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .side-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+    .side-btn.active {
+      background: color-mix(in srgb, var(--hero-accent) 22%, rgba(255,255,255,0.04));
+      border-color: var(--hero-accent);
+      color: #fff;
+    }
+    .side-count {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .side-qr {
+      padding: 0.75rem;
+      border-radius: 16px;
+      background: rgba(15, 21, 35, 0.9);
+      border: 1px solid var(--border-brass);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      text-align: center;
+    }
+    .side-qr-top {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      width: 100%;
+    }
+    .side-qr-code {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      color: var(--amber-bright);
+    }
+    .side-roster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      width: 100%;
+      margin-top: 0.25rem;
+    }
+    .mini-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .mini-chip.host {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--amber-bright);
+    }
+
+    /* Right Main Stage */
+    .main-stage {
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 1rem 1.6rem 4.2rem;
+      gap: 1.15rem;
+    }
+
+    /* Compact Pinned Hero Banner */
+    .hero-banner {
+      position: relative;
+      border-radius: 22px;
+      padding: 1.35rem 1.6rem;
+      overflow: hidden;
+      border: 1.5px solid color-mix(in srgb, var(--hero-accent) 45%, var(--border));
+      background:
+        linear-gradient(90deg, rgba(7, 10, 18, 0.96) 0%, rgba(7, 10, 18, 0.84) 55%, rgba(7, 10, 18, 0.38) 100%),
+        var(--hero-img) center/cover no-repeat;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 1.25rem;
+      align-items: center;
+      min-height: 248px;
+      flex-shrink: 0;
+    }
+    .hero-banner h1 {
+      margin: 0.35rem 0 0.25rem;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.2vw, 2.85rem);
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      line-height: 1.02;
+    }
+    .hero-banner .tagline {
+      margin: 0 0 0.45rem;
+      color: var(--amber-bright);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .hero-banner .desc {
+      margin: 0 0 0.85rem;
+      color: var(--text-soft);
+      font-size: 0.88rem;
+      line-height: 1.48;
+      max-width: 60ch;
+    }
+    .hero-preview-art {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid color-mix(in srgb, var(--hero-accent) 70%, transparent);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Curated Shelves */
+    .shelf {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .shelf-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .shelf-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      letter-spacing: 0.04em;
+    }
+    .shelf-head span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .shelf-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .shelf-card {
+      padding: 0;
+      border-radius: 13px;
+      overflow: hidden;
+      background: rgba(12, 18, 29, 0.94);
+      border: 2px solid var(--border);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .shelf-card:hover { transform: translateY(-3px); }
+    .shelf-card.focused {
+      border-color: var(--card-accent, var(--amber));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 0 2px color-mix(in srgb, var(--card-accent) 40%, transparent);
+    }
+    .shelf-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9.2;
+      object-fit: cover;
+      display: block;
+    }
+    .shelf-card-foot {
+      padding: 0.42rem 0.62rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem;
+    }
+    .shelf-card-foot strong {
+      font-size: 0.78rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .shelf-card-foot span {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--emerald-bright);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Left Glass Console Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="side-brand">
+          <div class="pb-logo-badge">PB</div>
+          <div>
+            <strong>PARTYBOX</strong>
+            <span>CONCEPT B · SMART SHELVES</span>
+          </div>
+        </div>
+
+        <nav class="side-nav" id="sideNav" data-requirement="REQ-DISCO-02"></nav>
+
+        <div class="side-kicker">CONSOLE ACTIONS</div>
+        <div class="side-nav" data-requirement="REQ-ZERO-04">
+          <button type="button" class="side-btn" id="surpriseBtn" data-requirement="REQ-SURPRISE-08"><span>🎲 Surprise Us (5p)</span></button>
+          <button type="button" class="side-btn" onclick="alert('Opens Hall of Fame TV Overlay')" data-requirement="REQ-HOF-06"><span>🏆 Hall of Fame</span><span class="side-count">42G</span></button>
+          <button type="button" class="side-btn" id="audioBtn" data-requirement="REQ-AUDIO-07"><span>🔊 TV Lounge Audio</span><span class="side-count">75%</span></button>
+        </div>
+      </div>
+
+      <div class="side-qr" data-requirement="REQ-JOIN-05">
+        <div class="side-qr-top">
+          <div class="qr-box" id="qrSlot"></div>
+          <div style="text-align:left">
+            <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--amber);font-weight:800">JOIN PARTY</div>
+            <div class="side-qr-code">FNSK</div>
+            <div style="font-size:0.7rem;color:var(--emerald-bright)">5 Players Ready</div>
+          </div>
+        </div>
+        <div class="side-roster" id="sideRoster"></div>
+      </div>
+    </aside>
+
+    <!-- Right Scrollable Catalog & Curated Shelves -->
+    <main class="main-stage">
+      <section class="hero-banner" id="heroBanner" data-requirement="REQ-HERO-03"></section>
+      <div id="shelvesContainer" style="display:flex;flex-direction:column;gap:1.25rem;" data-requirement="REQ-SCALE-01"></div>
+    </main>
+  </div>
+
+  <script src="games-data.js"></script>
+  <script src="coordination.js"></script>
+  <script>
+    let activeSection = 'discover';
+    let focusedId = 'cancelhearts';
+    let muted = false;
+
+    document.getElementById('qrSlot').innerHTML = window.PARTYBOX_QR_SVG.replace('<svg ', '<svg width="70" height="70" ');
+    document.getElementById('sideRoster').innerHTML = window.PARTYBOX_PLAYERS.map(p =>
+      `<span class="mini-chip ${p.isHost ? 'host' : ''}">${p.name}${p.isHost ? ' 👑' : ''}</span>`
+    ).join('');
+
+    const NAV_ITEMS = [
+      { id: 'discover', label: '★ Discover Shelves', count: 16 },
+      { id: 'fits', label: '✓ Fits 5p Group', count: window.filterPartyGames('fits', 5).length },
+      { id: 'quick', label: '⚡ Quick (<20m)', count: window.filterPartyGames('quick', 5).length },
+      { id: 'word', label: '💬 Word & Code', count: window.filterPartyGames('word', 5).length },
+      { id: 'deduction', label: '🕵️ Hidden Roles', count: window.filterPartyGames('deduction', 5).length },
+      { id: 'card', label: '🃏 Card Table', count: window.filterPartyGames('card', 5).length },
+      { id: 'creative', label: '🎨 Creative & Trivia', count: window.filterPartyGames('creative', 5).length },
+    ];
+
+    function renderCard(g) {
+      return `
+        <button type="button" class="shelf-card ${g.id === focusedId ? 'focused' : ''}" style="--card-accent:${g.accent}" onclick="focusGame('${g.id}')">
+          <img src="${g.cover}" alt="${g.title}" />
+          <div class="shelf-card-foot">
+            <strong>${g.title}</strong>
+            <span>${g.minPlayers}–${g.maxPlayers}p · ${g.duration}</span>
+          </div>
+        </button>
+      `;
+    }
+
+    function render() {
+      const game = window.PARTYBOX_GAMES.find(g => g.id === focusedId) || window.PARTYBOX_GAMES[0];
+      document.documentElement.style.setProperty('--hero-accent', game.accent);
+
+      // Sidebar Nav
+      document.getElementById('sideNav').innerHTML = `<div class="side-kicker">BROWSE LIBRARY (16)</div>` +
+        NAV_ITEMS.map(item => `
+          <button type="button" class="side-btn ${activeSection === item.id ? 'active' : ''}" onclick="setSection('${item.id}')">
+            <span>${item.label}</span>
+            <span class="side-count">${item.count}</span>
+          </button>
+        `).join('');
+
+      // Pinned Hero Banner
+      const fits = 5 >= game.minPlayers && 5 <= game.maxPlayers;
+      const banner = document.getElementById('heroBanner');
+      banner.style.setProperty('--hero-img', `url("${game.cover}")`);
+      banner.innerHTML = `
+        <div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="pill accent">${game.minPlayers}–${game.maxPlayers} PLAYERS</span>
+            <span class="pill">${game.duration}</span>
+            <span class="pill ${fits ? 'emerald' : 'amber'}">${fits ? '✓ Fits 5p Group' : `Max ${game.maxPlayers}p`}</span>
+          </div>
+          <h1>${game.title}</h1>
+          <p class="tagline">${game.tagline}</p>
+          <p class="desc">${game.description}</p>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="alert('Launching ${game.title}!')">PLAY ${game.title} ▸</button>
+            <button type="button" class="btn" onclick="alert('How to Play: ${game.title}')">How to Play</button>
+            <button type="button" class="btn" onclick="alert('Leaderboard for ${game.title}')">🏆 ${game.champ ? `${game.champ.name} (${game.champ.wins}W)` : 'Leaderboard'}</button>
+          </div>
+        </div>
+        <img src="${game.cover}" alt="${game.title}" class="hero-preview-art" />
+      `;
+
+      // Shelves vs Category Grid
+      const cont = document.getElementById('shelvesContainer');
+      if (activeSection === 'discover') {
+        const shelves = [
+          { title: '🔥 Top Picks for Your 5-Player Group', games: window.PARTYBOX_GAMES.filter(g => g.status === 'installed' && 5 >= g.minPlayers && 5 <= g.maxPlayers).slice(0, 4) },
+          { title: '🃏 Card Table & Push-Your-Luck', games: window.PARTYBOX_GAMES.filter(g => g.category === 'card').slice(0, 4) },
+          { title: '🕵️ Hidden Roles & Social Deduction', games: window.PARTYBOX_GAMES.filter(g => g.category === 'deduction' || g.id === 'deaddrop').slice(0, 4) },
+          { title: '💬 Wordplay, Drawing & Trivia', games: window.PARTYBOX_GAMES.filter(g => g.category === 'word' || g.category === 'creative').slice(0, 4) },
+        ];
+        cont.innerHTML = shelves.map(s => `
+          <section class="shelf">
+            <div class="shelf-head">
+              <h2>${s.title}</h2>
+              <span>${s.games.length} GAMES</span>
+            </div>
+            <div class="shelf-row">${s.games.map(renderCard).join('')}</div>
+          </section>
+        `).join('');
+      } else {
+        const filtered = window.filterPartyGames(activeSection, 5);
+        const label = NAV_ITEMS.find(n => n.id === activeSection)?.label || 'Games';
+        cont.innerHTML = `
+          <section class="shelf">
+            <div class="shelf-head">
+              <h2>${label}</h2>
+              <span>${filtered.length} MATCHING GAMES</span>
+            </div>
+            <div class="shelf-row">${filtered.map(renderCard).join('')}</div>
+          </section>
+        `;
+      }
+    }
+
+    function setSection(id) { activeSection = id; render(); }
+    function focusGame(id) { focusedId = id; render(); }
+
+    document.getElementById('surpriseBtn').onclick = () => {
+      const list = window.filterPartyGames('fits', 5);
+      focusedId = list[Math.floor(Math.random() * list.length)].id;
+      render();
+    };
+    document.getElementById('audioBtn').onclick = (e) => {
+      muted = !muted;
+      e.currentTarget.innerHTML = muted
+        ? '<span>🔇 TV Lounge Audio</span><span class="side-count">OFF</span>'
+        : '<span>🔊 TV Lounge Audio</span><span class="side-count">75%</span>';
+    };
+
+    render();
+  </script>
+</body>
+</html>

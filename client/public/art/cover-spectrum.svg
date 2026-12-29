@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <radialGradient id="spBg" cx="50%" cy="46%" r="74%">
+      <stop offset="0%" stop-color="#0d3b46"/>
+      <stop offset="48%" stop-color="#0b1822"/>
+      <stop offset="100%" stop-color="#05080d"/>
+    </radialGradient>
+    <linearGradient id="spTeal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="50%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="spGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="spBezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#94a3b8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#spBg)"/>
+
+  <!-- Background Oscilloscope Harmonics -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M0 94 Q60 44, 120 94 T240 94 T360 94 T480 94" stroke="#14b8a6" stroke-opacity="0.16" stroke-width="2.5"/>
+    <path d="M0 124 Q60 174, 120 124 T240 124 T360 124 T480 124" stroke="#f59e0b" stroke-opacity="0.12" stroke-width="2"/>
+    <path d="M0 156 Q80 112, 160 156 T320 156 T480 156" stroke="#38bdf8" stroke-opacity="0.1" stroke-width="1.5"/>
+  </g>
+
+  <!-- Centered 180-degree Brass & Neon Spectrum Dial -->
+  <g transform="translate(240 198)">
+    <!-- Outer Housing Arc -->
+    <path d="M-156 0 A156 156 0 0 1 156 0 Z" fill="#071018" stroke="url(#spBezel)" stroke-width="4"/>
+    <path d="M-142 0 A142 142 0 0 1 142 0 Z" fill="#0d1b26" stroke="#14b8a6" stroke-opacity="0.32" stroke-width="1.5"/>
+
+    <!-- Glowing Target Zones centered near 64% (angle ~65 deg from right) -->
+    <!-- Outer 2-pt teal wedge -->
+    <path d="M0 0 L15 -141 A142 142 0 0 1 108 -92 Z" fill="#14b8a6" fill-opacity="0.58"/>
+    <!-- Inner 3-pt amber wedge -->
+    <path d="M0 0 L37 -137 A142 142 0 0 1 90 -110 Z" fill="#f59e0b" fill-opacity="0.82"/>
+    <!-- Bullseye 4-pt molten gold wedge -->
+    <path d="M0 0 L57 -130 A142 142 0 0 1 73 -121 Z" fill="#fde047"/>
+
+    <!-- Radial Score Labels -->
+    <text x="27" y="-114" fill="#ccfbf1" font-family="ui-monospace, monospace" font-size="13" font-weight="900" text-anchor="middle">2</text>
+    <text x="48" y="-108" fill="#451a03" font-family="ui-monospace, monospace" font-size="13" font-weight="900" text-anchor="middle">3</text>
+    <text x="64" y="-100" fill="#451a03" font-family="ui-monospace, monospace" font-size="14" font-weight="900" text-anchor="middle">4</text>
+    <text x="80" y="-90" fill="#451a03" font-family="ui-monospace, monospace" font-size="13" font-weight="900" text-anchor="middle">3</text>
+    <text x="95" y="-76" fill="#ccfbf1" font-family="ui-monospace, monospace" font-size="13" font-weight="900" text-anchor="middle">2</text>
+
+    <!-- Half-retracted Carbon Shutter blade on the left -->
+    <path d="M0 0 L-142 0 A142 142 0 0 1 -78 -118 Z" fill="#0f172a" fill-opacity="0.92" stroke="#475569" stroke-width="1.5"/>
+    <path d="M-126 -18 A128 128 0 0 1 -74 -102" fill="none" stroke="#14b8a6" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="6 5"/>
+
+    <!-- Fine Rim Ticks -->
+    <g stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1.5">
+      <line x1="-136" y1="-24" x2="-146" y2="-26"/>
+      <line x1="-118" y1="-72" x2="-126" y2="-77"/>
+      <line x1="-70" y1="-120" x2="-75" y2="-129"/>
+      <line x1="0" y1="-138" x2="0" y2="-148"/>
+      <line x1="70" y1="-120" x2="75" y2="-129"/>
+      <line x1="118" y1="-72" x2="126" y2="-77"/>
+      <line x1="136" y1="-24" x2="146" y2="-26"/>
+    </g>
+
+    <!-- Glowing Brass & Crimson Needle aimed right at the 4-pt Bullseye -->
+    <g transform="rotate(27)">
+      <line x1="0" y1="0" x2="0" y2="-144" stroke="#ef4444" stroke-width="7" stroke-opacity="0.32" stroke-linecap="round"/>
+      <polygon points="-4,0 0,-148 4,0" fill="#fb7185"/>
+      <polygon points="-1.5,0 0,-146 1.5,0" fill="#fef08a"/>
+    </g>
+
+    <!-- Brass Center Pivot -->
+    <circle cx="0" cy="0" r="18" fill="#1e293b" stroke="url(#spGold)" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="7" fill="#fde047"/>
+
+    <!-- Pole Badges -->
+    <rect x="-198" y="-34" width="68" height="24" rx="6" fill="#09131c" stroke="#14b8a6" stroke-opacity="0.6" stroke-width="1.2"/>
+    <text x="-164" y="-18" fill="#5eead4" font-family="ui-monospace, monospace" font-size="9" font-weight="800" text-anchor="middle" letter-spacing="1">HARMLESS</text>
+
+    <rect x="130" y="-34" width="68" height="24" rx="6" fill="#09131c" stroke="#f59e0b" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="164" y="-18" fill="#fde68a" font-family="ui-monospace, monospace" font-size="9" font-weight="800" text-anchor="middle" letter-spacing="1">LETHAL</text>
+  </g>
+
+  <!-- Bottom Vignette & Brand Strip -->
+  <rect x="0" y="214" width="480" height="86" fill="#04080d" fill-opacity="0.86"/>
+  <text x="36" y="256" fill="url(#spTeal)" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="900" letter-spacing="6">SPECTRUM DIAL</text>
+  <text x="38" y="279" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="2">2–10 PLAYERS  ·  TEAM CLASH &amp; CO-OP  ·  TELEPATHY</text>
+</svg>

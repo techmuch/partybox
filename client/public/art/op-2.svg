@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="bg2" cx="24%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#0f352a"/>
+      <stop offset="52%" stop-color="#111820"/>
+      <stop offset="100%" stop-color="#070a0d"/>
+    </radialGradient>
+    <linearGradient id="skin2" x1="0" y1="0.2" x2="1" y2="0.9">
+      <stop offset="0%" stop-color="#7c5037"/>
+      <stop offset="55%" stop-color="#5a3623"/>
+      <stop offset="100%" stop-color="#331d12"/>
+    </linearGradient>
+    <linearGradient id="jkt2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c353f"/>
+      <stop offset="100%" stop-color="#11161c"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#bg2)"/>
+  <circle cx="120" cy="120" r="100" fill="none" stroke="#34d399" stroke-opacity="0.16" stroke-width="1"/>
+  <!-- Tailored Jacket + Merino Turtleneck -->
+  <path d="M18 240 C26 180, 62 162, 120 160 C178 162, 214 180, 222 240 Z" fill="url(#jkt2)"/>
+  <path d="M92 152 L148 152 L144 240 L96 240 Z" fill="#0d1116"/>
+  <path d="M98 148 Q120 156 142 148 L142 172 Q120 180 98 172 Z" fill="#171d24" stroke="#34d399" stroke-opacity="0.25" stroke-width="1.2"/>
+  <path d="M62 168 L98 240 M178 168 L142 240" stroke="#fbbf24" stroke-opacity="0.28" stroke-width="1.4"/>
+  <!-- Neck & Strong Jawline Head -->
+  <rect x="102" y="132" width="36" height="32" rx="8" fill="#47291a"/>
+  <path d="M80 86 C80 54, 98 42, 120 42 C142 42, 160 54, 160 86 C160 120, 146 144, 120 148 C94 144, 80 120, 80 86 Z" fill="url(#skin2)"/>
+  <!-- Emerald Monitor Bounce Left Cheek -->
+  <path d="M80 86 C80 62, 92 48, 104 45 C92 66, 92 114, 108 144 C90 138, 80 118, 80 86 Z" fill="#34d399" fill-opacity="0.22"/>
+  <!-- Crisp Fade with Silver Temples -->
+  <path d="M80 84 C78 52, 94 38, 120 38 C146 38, 162 52, 160 84 C154 64, 144 58, 120 58 C96 58, 86 64, 80 84 Z" fill="#14181e"/>
+  <path d="M81 74 L87 72 L87 86 L81 84 Z M159 74 L153 72 L153 86 L159 84 Z" fill="#94a3b8" fill-opacity="0.72"/>
+  <!-- Eyes, Brows & Poised Expression -->
+  <path d="M93 84 L112 86 M128 86 L147 84" stroke="#111418" stroke-width="3.2" stroke-linecap="round"/>
+  <ellipse cx="103" cy="94" rx="5.5" ry="3.2" fill="#0c0f13"/>
+  <ellipse cx="137" cy="94" rx="5.5" ry="3.2" fill="#0c0f13"/>
+  <circle cx="101.5" cy="93" r="1.4" fill="#6ee7b7"/>
+  <circle cx="135.5" cy="93" r="1.4" fill="#6ee7b7"/>
+  <!-- Neat Beard / Mustache -->
+  <path d="M86 112 C88 134, 103 148, 120 148 C137 148, 152 134, 154 112 C145 124, 134 128, 120 128 C106 128, 95 124, 86 112 Z" fill="#181c22" fill-opacity="0.88"/>
+  <path d="M107 122 Q120 125 133 122" fill="none" stroke="#9a694b" stroke-width="2" stroke-linecap="round"/>
+  <path d="M119 98 L123 111 L116 112" fill="none" stroke="#331d12" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

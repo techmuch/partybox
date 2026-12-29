@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PartyBox Landing Page Redesign — Mockup Coordination Matrix</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <style>
+    .hub-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 2rem 1.75rem 5rem;
+    }
+    .hub-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .hub-title-group {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .hub-title-group h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      letter-spacing: 0.04em;
+    }
+    .hub-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      color: var(--amber);
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+    .hub-lead {
+      max-width: 72ch;
+      color: var(--text-soft);
+      line-height: 1.55;
+      margin: 0.65rem 0 0;
+    }
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      padding: 1rem 1.15rem;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+    .stat-card span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+    .stat-card strong {
+      display: block;
+      margin-top: 0.3rem;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      color: #fff;
+    }
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 2.25rem;
+    }
+    .concept-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1.25rem;
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(16, 24, 38, 0.94), rgba(9, 13, 22, 0.96));
+      border: 1.5px solid var(--border);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .concept-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--amber);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+    .concept-card.recommended {
+      border-color: rgba(245, 158, 11, 0.65);
+      box-shadow: 0 0 34px rgba(245, 158, 11, 0.14);
+    }
+    .concept-card h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+    }
+    .concept-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text-soft);
+      flex: 1;
+    }
+    .pros-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+    .matrix-panel {
+      border-radius: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .matrix-head {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .matrix-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .status-chip {
+      display: inline-flex;
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+  <div class="hub-wrap">
+    <header class="hub-header">
+      <div>
+        <div class="hub-kicker">PARTYBOX UX ARCHITECTURE // SCALING FROM 8 TO 20–50+ GAMES</div>
+        <div class="hub-title-group">
+          <div class="pb-logo-badge">PB</div>
+          <h1>Landing Page Redesign Mockups</h1>
+        </div>
+        <p class="hub-lead">
+          PartyBox has already grown to <strong>8 live bundled games</strong>, and the current fixed <code>4×2</code> bottom grid is at maximum capacity on a <code>1440×900</code> living-room screen. Below are <strong>3 distinct AAA console TV architectures</strong> plus a <strong>matching Phone Host Remote</strong>—all populated with <strong>16 games</strong> (the 8 live games + 8 upcoming titles from <code>docs/game-ideas.md</code>) so you can click, filter, and test how each scales before we code the winner.
+        </p>
+      </div>
+    </header>
+
+    <section class="summary-stats">
+      <div class="stat-card"><span>CURRENT / TESTED SCALE</span><strong>8 Live → 16+ Catalog</strong></div>
+      <div class="stat-card"><span>TV CONCEPTS PROPOSED</span><strong>3 Distinct Layouts</strong></div>
+      <div class="stat-card"><span>ZERO-KEYBOARD REMOTE</span><strong>Phone Companion Included</strong></div>
+      <div class="stat-card"><span>REQUIREMENTS COVERAGE</span><strong>8 / 8 Verified</strong></div>
+    </section>
+
+    <section class="concept-grid">
+      <article class="concept-card" data-requirement="REQ-SCALE-01">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="pill accent">CONCEPT A</span>
+          <span class="pill">PS5 / Apple TV Vibe</span>
+        </div>
+        <h2>Cinematic Horizontal Rail</h2>
+        <p>Full-bleed crossfading backdrop with huge Hero Spotlight, slim top-right Join QR card, and an infinite single-row horizontal game rail with <code>◀ / ▶</code> focus centering and <strong>🎲 Surprise Us</strong>.</p>
+        <ul class="pros-list">
+          <li><strong>Best for:</strong> Big-screen AAA cinema drama &amp; 10-foot legibility</li>
+          <li><strong>Scales via:</strong> Horizontal rail + category pills + page indicator</li>
+          <li><strong>Tradeoff:</strong> Shows 5–6 covers at once rather than a full wall</li>
+        </ul>
+        <a href="concept-a-cinema-rail.html" class="btn btn-primary">Open Concept A Mockup ▸</a>
+      </article>
+
+      <article class="concept-card" data-requirement="REQ-DISCO-02">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="pill emerald">CONCEPT B</span>
+          <span class="pill">Netflix / Xbox TV Vibe</span>
+        </div>
+        <h2>Sidebar Catalog + Smart Shelves</h2>
+        <p>Dedicated left glass sidebar (Categories, Group Fit, Hall of Fame, pinned Join QR) paired with a compact top spotlight and scrollable curated shelves (<em>Best for 5 Players</em>, <em>Card Table</em>, <em>Word &amp; Code</em>).</p>
+        <ul class="pros-list">
+          <li><strong>Best for:</strong> 20–50+ game collections needing curated discovery</li>
+          <li><strong>Scales via:</strong> Categorized horizontal shelves + instant genre filter</li>
+          <li><strong>Tradeoff:</strong> Shorter hero spotlight; more structured sidebar chrome</li>
+        </ul>
+        <a href="concept-b-console-shelves.html" class="btn btn-primary">Open Concept B Mockup ▸</a>
+      </article>
+
+      <article class="concept-card recommended" data-requirement="REQ-HERO-03">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="pill amber">CONCEPT C · RECOMMENDED</span>
+          <span class="pill">Switch / Steam Deck Vibe</span>
+        </div>
+        <h2>Split-Stage Wall + Sticky Inspector</h2>
+        <p>Left <strong>62% scrollable 3-column Game Wall</strong> shows 9+ rich covers simultaneously while the right <strong>38% Sticky Inspector</strong> updates live with full spotlight art, per-game Hall of Fame champ, <code>PLAY</code> CTA, and a compact Join QR footer.</p>
+        <ul class="pros-list">
+          <li><strong>Best for:</strong> Fast living-room consensus—everyone sees 9–12 games at once</li>
+          <li><strong>Scales via:</strong> Smooth vertical library wall (scales cleanly to 50+ games)</li>
+          <li><strong>Tradeoff:</strong> Shares horizontal space between wall and spotlight</li>
+        </ul>
+        <a href="concept-c-arcade-wall.html" class="btn btn-primary">Open Concept C Mockup ▸</a>
+      </article>
+
+      <article class="concept-card" data-requirement="REQ-ZERO-04">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="pill">COMPANION VIEW</span>
+          <span class="pill">Zero-Keyboard Pi</span>
+        </div>
+        <h2>Scalable Phone Host Remote</h2>
+        <p>Redesigned mobile TV controller for 16+ games: instant search bar, 1-tap category chips, 2-column visual game picker, <strong>🎲 Surprise Us</strong> randomizer, TV D-pad / spotlight sync, and Hall of Fame / Audio quick dock.</p>
+        <ul class="pros-list">
+          <li><strong>Best for:</strong> Effortless 1-thumb control of ANY of the 3 TV concepts</li>
+          <li><strong>Scales via:</strong> Search + horizontal genre tabs + 2-column grid</li>
+          <li><strong>Bonus:</strong> Works identically across Concepts A, B, and C</li>
+        </ul>
+        <a href="concept-d-phone-remote.html" class="btn">Open Phone Remote Mockup ▸</a>
+      </article>
+    </section>
+
+    <section class="matrix-panel">
+      <div class="matrix-head">
+        <h2>Interactive Mockup Blueprint &amp; Requirements Cross-Reference</h2>
+        <span class="pill amber">Tip: Click “◈ Reqs Overlay” (bottom right) on any page</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Mockup View</th>
+            <th>Core Interactive Functions</th>
+            <th>Requirements Satisfied</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="concept-a-cinema-rail.html"><strong>Concept A — Cinema Rail</strong></a><br/><span style="color:var(--text-muted)">concept-a-cinema-rail.html</span></td>
+            <td>Horizontal auto-centering game rail, ◀/▶ remote arrows, category pills, group-fit badges, 🎲 Surprise Us picker, collapsible QR &amp; Hall of Fame modal</td>
+            <td><code>REQ-SCALE-01</code> <code>REQ-DISCO-02</code> <code>REQ-HERO-03</code> <code>REQ-ZERO-04</code> <code>REQ-JOIN-05</code> <code>REQ-HOF-06</code> <code>REQ-AUDIO-07</code> <code>REQ-SURPRISE-08</code></td>
+            <td><span class="status-chip">Completed</span></td>
+          </tr>
+          <tr>
+            <td><a href="concept-b-console-shelves.html"><strong>Concept B — Console Shelves</strong></a><br/><span style="color:var(--text-muted)">concept-b-console-shelves.html</span></td>
+            <td>Persistent left category &amp; QR sidebar, compact pinned Hero banner, curated multi-row shelves (Fits 5p, Card Table, Deduction, Word, Upcoming), instant grid view per category</td>
+            <td><code>REQ-SCALE-01</code> <code>REQ-DISCO-02</code> <code>REQ-HERO-03</code> <code>REQ-ZERO-04</code> <code>REQ-JOIN-05</code> <code>REQ-HOF-06</code> <code>REQ-AUDIO-07</code> <code>REQ-SURPRISE-08</code></td>
+            <td><span class="status-chip">Completed</span></td>
+          </tr>
+          <tr>
+            <td><a href="concept-c-arcade-wall.html"><strong>Concept C — Arcade Wall</strong></a><br/><span style="color:var(--text-muted)">concept-c-arcade-wall.html</span></td>
+            <td>3-column scrollable visual game wall (9+ visible at once), live sticky right Inspector with per-game Champ badge &amp; PLAY CTA, integrated bottom Party QR + Roster dock, instant filter + 🎲 Surprise Us</td>
+            <td><code>REQ-SCALE-01</code> <code>REQ-DISCO-02</code> <code>REQ-HERO-03</code> <code>REQ-ZERO-04</code> <code>REQ-JOIN-05</code> <code>REQ-HOF-06</code> <code>REQ-AUDIO-07</code> <code>REQ-SURPRISE-08</code></td>
+            <td><span class="status-chip">Completed</span></td>
+          </tr>
+          <tr>
+            <td><a href="concept-d-phone-remote.html"><strong>Companion — Phone Host Remote</strong></a><br/><span style="color:var(--text-muted)">concept-d-phone-remote.html</span></td>
+            <td>Live search input, category pills, 2-column touch game grid with fit indicators, sticky Launch bar for focused game, TV overlay &amp; audio quick controls, 🎲 Surprise Us</td>
+            <td><code>REQ-SCALE-01</code> <code>REQ-DISCO-02</code> <code>REQ-ZERO-04</code> <code>REQ-HOF-06</code> <code>REQ-AUDIO-07</code> <code>REQ-SURPRISE-08</code></td>
+            <td><span class="status-chip">Completed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+  <script src="coordination.js"></script>
+</body>
+</html>

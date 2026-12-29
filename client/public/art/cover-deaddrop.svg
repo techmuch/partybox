@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <radialGradient id="ddBg" cx="62%" cy="42%" r="76%">
+      <stop offset="0%" stop-color="#3c2610"/>
+      <stop offset="46%" stop-color="#111820"/>
+      <stop offset="100%" stop-color="#06090d"/>
+    </radialGradient>
+    <linearGradient id="ddAmber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="ddEm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#ddBg)"/>
+  <!-- Subtle Venetian shadow blinds -->
+  <g stroke="#f59e0b" stroke-opacity="0.07" stroke-width="10">
+    <line x1="0" y1="22" x2="480" y2="22"/>
+    <line x1="0" y1="62" x2="480" y2="62"/>
+    <line x1="0" y1="102" x2="480" y2="102"/>
+    <line x1="0" y1="142" x2="480" y2="142"/>
+    <line x1="0" y1="182" x2="480" y2="182"/>
+    <line x1="0" y1="222" x2="480" y2="222"/>
+    <line x1="0" y1="262" x2="480" y2="262"/>
+  </g>
+  <!-- Stylized 4x4 Tactical Cover Grid -->
+  <g transform="translate(40 42)">
+    <rect x="0" y="0" width="212" height="156" rx="14" fill="#0b1016" fill-opacity="0.88" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- 4x4 grid cells -->
+    <g fill="#18212c" stroke="#334155" stroke-width="1">
+      <rect x="14" y="14" width="42" height="28" rx="5"/><rect x="62" y="14" width="42" height="28" rx="5"/><rect x="110" y="14" width="42" height="28" rx="5"/><rect x="158" y="14" width="42" height="28" rx="5"/>
+      <rect x="14" y="48" width="42" height="28" rx="5"/><rect x="62" y="48" width="42" height="28" rx="5"/><rect x="110" y="48" width="42" height="28" rx="5"/><rect x="158" y="48" width="42" height="28" rx="5"/>
+      <rect x="14" y="82" width="42" height="28" rx="5"/><rect x="62" y="82" width="42" height="28" rx="5"/><rect x="110" y="82" width="42" height="28" rx="5"/><rect x="158" y="82" width="42" height="28" rx="5"/>
+      <rect x="14" y="116" width="42" height="28" rx="5"/><rect x="62" y="116" width="42" height="28" rx="5"/><rect x="110" y="116" width="42" height="28" rx="5"/><rect x="158" y="116" width="42" height="28" rx="5"/>
+    </g>
+    <!-- Highlighted Emerald Secret Target Cell C2 -->
+    <rect x="110" y="48" width="42" height="28" rx="5" fill="url(#ddEm)" fill-opacity="0.32" stroke="#34d399" stroke-width="2.2"/>
+    <circle cx="131" cy="62" r="24" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <path d="M131 32 L131 44 M131 80 L131 92 M101 62 L113 62 M149 62 L161 62" stroke="#6ee7b7" stroke-width="1.8"/>
+  </g>
+  <!-- Shadowed Mole Silhouette on Right -->
+  <g transform="translate(268 24)">
+    <circle cx="92" cy="116" r="82" fill="none" stroke="#ef4444" stroke-opacity="0.38" stroke-width="1.5" stroke-dasharray="14 6"/>
+    <path d="M30 246 C38 190, 62 172, 92 170 C122 172, 146 190, 154 246 Z" fill="#090c11" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.6"/>
+    <ellipse cx="92" cy="114" rx="28" ry="34" fill="#0b0e14"/>
+    <path d="M44 98 Q92 82 140 98 Q92 108 44 98 Z" fill="#0f1219" stroke="#f87171" stroke-width="1.5"/>
+    <path d="M62 92 L70 58 Q92 49 114 58 L122 92 Z" fill="#0c0f15" stroke="#f87171" stroke-opacity="0.7" stroke-width="1.2"/>
+    <path d="M65 85 L119 85" stroke="#ef4444" stroke-width="3"/>
+    <polygon points="74,112 86,115 74,118" fill="#fbbf24"/>
+    <polygon points="110,112 98,115 110,118" fill="#fbbf24"/>
+    <line x1="-10" y1="210" x2="184" y2="38" stroke="#ef4444" stroke-width="2" stroke-opacity="0.65"/>
+  </g>
+  <!-- Bottom Vignette & Brand Strip -->
+  <rect x="0" y="214" width="480" height="86" fill="#05080c" fill-opacity="0.78"/>
+  <text x="36" y="256" fill="url(#ddAmber)" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="900" letter-spacing="7">DEAD DROP</text>
+  <text x="38" y="279" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="3">3–8 PLAYERS  ·  WORD BLUFFING  ·  LIVE VOTE</text>
+</svg>

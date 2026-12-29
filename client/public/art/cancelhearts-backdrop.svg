@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="chFelt" cx="50%" cy="44%" r="72%">
+      <stop offset="0%" stop-color="#3c0d20"/>
+      <stop offset="52%" stop-color="#170710"/>
+      <stop offset="100%" stop-color="#070408"/>
+    </radialGradient>
+    <radialGradient id="chGlow" cx="50%" cy="46%" r="42%">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#chFelt)"/>
+  <rect width="1920" height="1080" fill="url(#chGlow)"/>
+  <!-- Art-Deco Oval Card Table Rail -->
+  <ellipse cx="960" cy="540" rx="790" ry="420" fill="none" stroke="#f59e0b" stroke-opacity="0.14" stroke-width="3"/>
+  <ellipse cx="960" cy="540" rx="760" ry="394" fill="none" stroke="#fb7185" stroke-opacity="0.10" stroke-width="1.5" stroke-dasharray="14 14"/>
+  <!-- Corner Suits Watermarks -->
+  <g fill="#fb7185" fill-opacity="0.06" font-family="system-ui, sans-serif" font-size="190" text-anchor="middle">
+    <text x="150" y="210">♥</text>
+    <text x="1770" y="210">♠</text>
+    <text x="150" y="990">♦</text>
+    <text x="1770" y="990">♣</text>
+  </g>
+</svg>

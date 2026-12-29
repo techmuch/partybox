@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <radialGradient id="felt" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#0f4c3a"/>
+      <stop offset="48%" stop-color="#07261d"/>
+      <stop offset="100%" stop-color="#030d0a"/>
+    </radialGradient>
+    <radialGradient id="spot" cx="50%" cy="0%" r="55%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#10b981" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="diamonds" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M32 0 L64 32 L32 64 L0 32 Z" fill="none" stroke="#34d399" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#felt)"/>
+  <rect width="1920" height="1080" fill="url(#diamonds)"/>
+  <rect width="1920" height="1080" fill="url(#spot)"/>
+  <!-- Art Deco casino gold border arcs -->
+  <ellipse cx="960" cy="1160" rx="1080" ry="380" fill="none" stroke="#f59e0b" stroke-opacity="0.12" stroke-width="3"/>
+  <ellipse cx="960" cy="1160" rx="980" ry="330" fill="none" stroke="#34d399" stroke-opacity="0.09" stroke-width="1.5" stroke-dasharray="10 10"/>
+  <!-- Overhead warm chandelier orbs -->
+  <circle cx="320" cy="110" r="140" fill="#fbbf24" opacity="0.035"/>
+  <circle cx="1600" cy="110" r="140" fill="#fbbf24" opacity="0.035"/>
+</svg>

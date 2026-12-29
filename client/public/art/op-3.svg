@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="bg3" cx="76%" cy="22%" r="80%">
+      <stop offset="0%" stop-color="#3c2a12"/>
+      <stop offset="50%" stop-color="#131922"/>
+      <stop offset="100%" stop-color="#070a0e"/>
+    </radialGradient>
+    <linearGradient id="skin3" x1="0.2" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#c98f66"/>
+      <stop offset="60%" stop-color="#9b6642"/>
+      <stop offset="100%" stop-color="#613c24"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#bg3)"/>
+  <circle cx="120" cy="120" r="98" fill="none" stroke="#f59e0b" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="8 5"/>
+  <!-- Utility Bomber Jacket -->
+  <path d="M20 240 C28 184, 64 166, 120 164 C176 166, 212 184, 220 240 Z" fill="#1c242d"/>
+  <path d="M98 164 L142 164 L138 240 L102 240 Z" fill="#10151c"/>
+  <path d="M120 170 L120 240" stroke="#f59e0b" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="5 4"/>
+  <!-- Acoustic Headset Around Neck -->
+  <path d="M84 162 C84 188, 156 188, 156 162" fill="none" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+  <rect x="74" y="156" width="16" height="24" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.6"/>
+  <rect x="150" y="156" width="16" height="24" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1.6"/>
+  <circle cx="158" cy="168" r="3" fill="#10b981"/>
+  <!-- Neck & Head -->
+  <rect x="105" y="136" width="30" height="30" rx="8" fill="#825334"/>
+  <path d="M84 88 C84 56, 100 44, 120 44 C140 44, 156 56, 156 88 C156 120, 140 144, 120 146 C100 144, 84 120, 84 88 Z" fill="url(#skin3)"/>
+  <!-- Tousled Dark Hair -->
+  <path d="M76 92 C72 52, 92 30, 122 30 C152 30, 170 48, 166 90 C158 72, 148 56, 132 58 C122 60, 114 48, 100 58 C90 66, 82 78, 76 92 Z" fill="#0d1117"/>
+  <path d="M116 32 C142 32, 162 48, 165 76" fill="none" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="2"/>
+  <!-- Sharp Cryptographer Gaze -->
+  <path d="M94 84 Q104 80 113 84 M127 84 Q136 80 146 84" fill="none" stroke="#11151b" stroke-width="2.8" stroke-linecap="round"/>
+  <ellipse cx="104" cy="94" rx="5.5" ry="3.4" fill="#0f1318"/>
+  <ellipse cx="136" cy="94" rx="5.5" ry="3.4" fill="#0f1318"/>
+  <circle cx="105.5" cy="93" r="1.4" fill="#fde68a"/>
+  <circle cx="137.5" cy="93" r="1.4" fill="#fde68a"/>
+  <path d="M119 96 L122 110 L116 111" fill="none" stroke="#613c24" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M108 123 Q120 129 133 121" fill="none" stroke="#4f2d1b" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

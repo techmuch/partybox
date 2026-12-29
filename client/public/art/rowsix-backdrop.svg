@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="rsVaultBg" cx="50%" cy="40%" r="74%">
+      <stop offset="0%" stop-color="#221029"/>
+      <stop offset="52%" stop-color="#0c0c18"/>
+      <stop offset="100%" stop-color="#05060b"/>
+    </radialGradient>
+    <radialGradient id="rsMagGlow" cx="88%" cy="22%" r="42%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rsAmbGlow" cx="12%" cy="82%" r="42%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="rsGrid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#ec4899" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#rsVaultBg)"/>
+  <rect width="1920" height="1080" fill="url(#rsGrid)"/>
+  <rect width="1920" height="1080" fill="url(#rsMagGlow)"/>
+  <rect width="1920" height="1080" fill="url(#rsAmbGlow)"/>
+</svg>

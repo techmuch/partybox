@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <defs>
+    <radialGradient id="moleBg" cx="50%" cy="46%" r="70%">
+      <stop offset="0%" stop-color="#511119"/>
+      <stop offset="52%" stop-color="#170c11"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </radialGradient>
+    <linearGradient id="crimson" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="50%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="240" fill="url(#moleBg)"/>
+  <!-- Venetian Blind Shadow Stripes -->
+  <g stroke="#ef4444" stroke-opacity="0.16" stroke-width="6">
+    <line x1="0" y1="24" x2="320" y2="24"/>
+    <line x1="0" y1="54" x2="320" y2="54"/>
+    <line x1="0" y1="84" x2="320" y2="84"/>
+    <line x1="0" y1="114" x2="320" y2="114"/>
+    <line x1="0" y1="144" x2="320" y2="144"/>
+    <line x1="0" y1="174" x2="320" y2="174"/>
+    <line x1="0" y1="204" x2="320" y2="204"/>
+  </g>
+  <!-- Crosshair Fracture Ring -->
+  <circle cx="160" cy="120" r="84" fill="none" stroke="url(#crimson)" stroke-width="2" stroke-dasharray="18 8"/>
+  <!-- Shadowed Double-Agent Fedora & Collar Silhouette -->
+  <path d="M96 226 C104 176, 128 160, 160 158 C192 160, 216 176, 224 226 Z" fill="#090a0d" stroke="#ef4444" stroke-opacity="0.7" stroke-width="1.6"/>
+  <path d="M126 170 L160 202 L194 170" fill="none" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.8"/>
+  <ellipse cx="160" cy="112" rx="28" ry="34" fill="#0b0c10"/>
+  <!-- Fedora Hat -->
+  <path d="M114 96 Q160 80 206 96 Q160 106 114 96 Z" fill="#0e0f14" stroke="#f87171" stroke-width="1.5"/>
+  <path d="M132 90 L140 58 Q160 50 180 58 L188 90 Z" fill="#0c0d11" stroke="#f87171" stroke-opacity="0.7" stroke-width="1.2"/>
+  <path d="M134 83 L186 83" stroke="#ef4444" stroke-width="3"/>
+  <!-- Glowing Piercing Spy Eyes -->
+  <polygon points="142,110 154,113 142,116" fill="#fbbf24"/>
+  <polygon points="178,110 166,113 178,116" fill="#fbbf24"/>
+  <!-- Diagonal Breach Laser Beams -->
+  <line x1="36" y1="216" x2="284" y2="34" stroke="#ef4444" stroke-width="2.2" stroke-opacity="0.78"/>
+  <line x1="28" y1="184" x2="292" y2="66" stroke="#fbbf24" stroke-width="1.2" stroke-opacity="0.5"/>
+</svg>

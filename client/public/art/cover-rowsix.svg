@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <radialGradient id="rsBg" cx="50%" cy="40%" r="76%">
+      <stop offset="0%" stop-color="#3a1030"/>
+      <stop offset="52%" stop-color="#110e1c"/>
+      <stop offset="100%" stop-color="#06070d"/>
+    </radialGradient>
+    <linearGradient id="rsTitle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f9a8d4"/>
+      <stop offset="50%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+    <linearGradient id="rs55" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#9d174d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="300" fill="url(#rsBg)"/>
+
+  <!-- Power bus track lines -->
+  <g stroke="#ec4899" stroke-opacity="0.14" stroke-width="2">
+    <line x1="0" y1="54" x2="480" y2="54"/>
+    <line x1="0" y1="118" x2="480" y2="118"/>
+    <line x1="0" y1="182" x2="480" y2="182"/>
+  </g>
+
+  <!-- Centerpiece 5 Safe Power Cells + 6th Slot OVERLOAD! -->
+  <g transform="translate(26 48)" font-family="ui-monospace, monospace" text-anchor="middle">
+    <!-- Slot 1: #14 (1 bolt) -->
+    <rect x="0" y="14" width="62" height="96" rx="10" fill="#131b2b" stroke="#475569" stroke-width="1.8"/>
+    <text x="31" y="34" fill="#94a3b8" font-size="11" font-weight="800">⚡1</text>
+    <text x="31" y="74" fill="#f8fafc" font-size="26" font-weight="900">14</text>
+
+    <!-- Slot 2: #22 (5 bolts) -->
+    <rect x="70" y="14" width="62" height="96" rx="10" fill="#2b121c" stroke="#ef4444" stroke-width="1.8"/>
+    <text x="101" y="34" fill="#fca5a5" font-size="11" font-weight="800">⚡5</text>
+    <text x="101" y="74" fill="#fef2f2" font-size="26" font-weight="900">22</text>
+
+    <!-- Slot 3: #35 (2 bolts) -->
+    <rect x="140" y="14" width="62" height="96" rx="10" fill="#0d2229" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="171" y="34" fill="#7dd3fc" font-size="11" font-weight="800">⚡2</text>
+    <text x="171" y="74" fill="#f0f9ff" font-size="26" font-weight="900">35</text>
+
+    <!-- Slot 4: #50 (3 bolts) -->
+    <rect x="210" y="14" width="62" height="96" rx="10" fill="#2a1e0c" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="241" y="34" fill="#fde68a" font-size="11" font-weight="800">⚡3</text>
+    <text x="241" y="74" fill="#fffbeb" font-size="26" font-weight="900">50</text>
+
+    <!-- Slot 5: #55 (7 BOLTS SUPER HAZARD!) -->
+    <rect x="280" y="6" width="66" height="110" rx="11" fill="url(#rs55)" stroke="#fde047" stroke-width="2.4"/>
+    <text x="313" y="28" fill="#fef08a" font-size="12" font-weight="900">⚡⚡ 7</text>
+    <text x="313" y="74" fill="#ffffff" font-size="30" font-weight="900">55</text>
+    <text x="313" y="100" fill="#fbcfe8" font-size="8.5" font-weight="800" letter-spacing="1">HAZARD</text>
+
+    <!-- Slot 6: OVERLOAD DANGER ZONE -->
+    <rect x="356" y="14" width="72" height="96" rx="10" fill="#180812" stroke="#ec4899" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="392" y="54" fill="#f472b6" font-size="22" font-weight="900">⚡</text>
+    <text x="392" y="75" fill="#fbcfe8" font-size="9" font-weight="900" letter-spacing="1.2">SLOT 6</text>
+    <text x="392" y="90" fill="#fde047" font-size="8.5" font-weight="800">TAKE 5!</text>
+  </g>
+
+  <!-- Bottom Vignette & Brand Strip -->
+  <rect x="0" y="214" width="480" height="86" fill="#05060b" fill-opacity="0.88"/>
+  <text x="36" y="256" fill="url(#rsTitle)" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="900" letter-spacing="7">ROW SIX</text>
+  <text x="38" y="279" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="2">2–10 PLAYERS  ·  TAKE 5 CARDS  ·  DODGE THE 6TH</text>
+</svg>

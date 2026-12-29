@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <radialGradient id="cgBg" cx="50%" cy="42%" r="76%">
+      <stop offset="0%" stop-color="#1e1526"/>
+      <stop offset="52%" stop-color="#0b1019"/>
+      <stop offset="100%" stop-color="#05070c"/>
+    </radialGradient>
+    <radialGradient id="cgRedGlow" cx="18%" cy="35%" r="48%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cgBlueGlow" cx="82%" cy="35%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cgTitle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fca5a5"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#cgBg)"/>
+  <rect width="480" height="300" fill="url(#cgRedGlow)"/>
+  <rect width="480" height="300" fill="url(#cgBlueGlow)"/>
+
+  <!-- 5x5 Key Matrix Hologram -->
+  <g transform="translate(88 26)">
+    <rect x="-10" y="-10" width="324" height="184" rx="16" fill="#070c14" fill-opacity="0.92" stroke="#475569" stroke-opacity="0.5" stroke-width="1.5"/>
+    <!-- Row 1 -->
+    <rect x="6"   y="6"   width="54" height="27" rx="5" fill="#dc2626" fill-opacity="0.88" stroke="#fca5a5" stroke-width="1"/>
+    <rect x="66"  y="6"   width="54" height="27" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <rect x="126" y="6"   width="54" height="27" rx="5" fill="#0284c7" fill-opacity="0.88" stroke="#7dd3fc" stroke-width="1"/>
+    <rect x="186" y="6"   width="54" height="27" rx="5" fill="#dc2626" fill-opacity="0.88" stroke="#fca5a5" stroke-width="1"/>
+    <rect x="246" y="6"   width="54" height="27" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <!-- Row 2 -->
+    <rect x="6"   y="39"  width="54" height="27" rx="5" fill="#0284c7" fill-opacity="0.88" stroke="#7dd3fc" stroke-width="1"/>
+    <rect x="66"  y="39"  width="54" height="27" rx="5" fill="#78716c" fill-opacity="0.45" stroke="#a8a29e" stroke-width="1"/>
+    <rect x="126" y="39"  width="54" height="27" rx="5" fill="#dc2626" fill-opacity="0.88" stroke="#fca5a5" stroke-width="1"/>
+    <rect x="186" y="39"  width="54" height="27" rx="5" fill="#0284c7" fill-opacity="0.88" stroke="#7dd3fc" stroke-width="1"/>
+    <rect x="246" y="39"  width="54" height="27" rx="5" fill="#dc2626" fill-opacity="0.88" stroke="#fca5a5" stroke-width="1"/>
+    <!-- Row 3 (Center Blackout Tile!) -->
+    <rect x="6"   y="72"  width="54" height="27" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <rect x="66"  y="72"  width="54" height="27" rx="5" fill="#0284c7" fill-opacity="0.88" stroke="#7dd3fc" stroke-width="1"/>
+    <rect x="126" y="72"  width="54" height="27" rx="5" fill="#09090b" stroke="#f59e0b" stroke-width="2.2"/>
+    <path d="M145 79 L161 92 M161 79 L145 92" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="186" y="72"  width="54" height="27" rx="5" fill="#78716c" fill-opacity="0.45" stroke="#a8a29e" stroke-width="1"/>
+    <rect x="246" y="72"  width="54" height="27" rx="5" fill="#0284c7" fill-opacity="0.88" stroke="#7dd3fc" stroke-width="1"/>
+    <!-- Row 4 -->
+    <rect x="6"   y="105" width="54" height="27" rx="5" fill="#dc2626" fill-opacity="0.88" stroke="#fca5a5" stroke-width="1"/>
+    <rect x="66"  y="105" width="54" height="27" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <rect x="126" y="105" width="54" height="27" rx="5" fill="#0284c7" fill-opacity="0.88" stroke="#7dd3fc" stroke-width="1"/>
+    <rect x="186" y="105" width="54" height="27" rx="5" fill="#dc2626" fill-opacity="0.88" stroke="#fca5a5" stroke-width="1"/>
+    <rect x="246" y="105" width="54" height="27" rx="5" fill="#78716c" fill-opacity="0.45" stroke="#a8a29e" stroke-width="1"/>
+    <!-- Row 5 -->
+    <rect x="6"   y="138" width="54" height="27" rx="5" fill="#0284c7" fill-opacity="0.88" stroke="#7dd3fc" stroke-width="1"/>
+    <rect x="66"  y="138" width="54" height="27" rx="5" fill="#dc2626" fill-opacity="0.88" stroke="#fca5a5" stroke-width="1"/>
+    <rect x="126" y="138" width="54" height="27" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <rect x="186" y="138" width="54" height="27" rx="5" fill="#0284c7" fill-opacity="0.88" stroke="#7dd3fc" stroke-width="1"/>
+    <rect x="246" y="138" width="54" height="27" rx="5" fill="#dc2626" fill-opacity="0.88" stroke="#fca5a5" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Vignette & Brand Strip -->
+  <rect x="0" y="214" width="480" height="86" fill="#04070c" fill-opacity="0.88"/>
+  <text x="36" y="256" fill="url(#cgTitle)" font-family="system-ui, -apple-system, sans-serif" font-size="33" font-weight="900" letter-spacing="6">CIPHER GRID</text>
+  <text x="38" y="279" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="2.1">2–10 PLAYERS  ·  5×5 KEY MATRIX  ·  TEAM WORDPLAY</text>
+</svg>

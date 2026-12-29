@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+  <defs>
+    <radialGradient id="lcBg" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#3b2709"/>
+      <stop offset="54%" stop-color="#121222"/>
+      <stop offset="100%" stop-color="#06070f"/>
+    </radialGradient>
+    <linearGradient id="lcTitle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="lcZap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="50%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#lcBg)"/>
+
+  <!-- Game-show stage spotlight beams -->
+  <polygon points="86,0 165,205 18,205" fill="#38bdf8" fill-opacity="0.08"/>
+  <polygon points="240,0 320,205 160,205" fill="#fde047" fill-opacity="0.09"/>
+  <polygon points="394,0 462,205 315,205" fill="#ef4444" fill-opacity="0.08"/>
+
+  <!-- 3 Illuminated Game-Show Clue Podiums -->
+  <!-- Podium 1: SURVIVING CLUE -->
+  <g transform="translate(28 40)">
+    <rect width="128" height="92" rx="12" fill="#0c1b2e" stroke="#38bdf8" stroke-width="2.5"/>
+    <rect x="8" y="8" width="112" height="22" rx="6" fill="#082f49"/>
+    <text x="64" y="23" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10" font-weight="900" letter-spacing="1.4" text-anchor="middle">✓ SURVIVED</text>
+    <text x="64" y="67" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="900" letter-spacing="1.8" text-anchor="middle">ORBIT</text>
+  </g>
+
+  <!-- Podium 2: ZAPPED DUPLICATE -->
+  <g transform="translate(176 40)">
+    <rect width="128" height="92" rx="12" fill="#2a0a12" stroke="#ef4444" stroke-width="2"/>
+    <rect x="8" y="8" width="112" height="22" rx="6" fill="#450a0a"/>
+    <text x="64" y="23" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10" font-weight="900" letter-spacing="1.2" text-anchor="middle">⚡ ZAPPED</text>
+    <text x="64" y="67" fill="#fca5a5" fill-opacity="0.65" font-family="system-ui, sans-serif" font-size="22" font-weight="900" letter-spacing="1.8" text-anchor="middle">MOON</text>
+    <line x1="18" y1="60" x2="110" y2="60" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Podium 3: ZAPPED DUPLICATE -->
+  <g transform="translate(324 40)">
+    <rect width="128" height="92" rx="12" fill="#2a0a12" stroke="#ef4444" stroke-width="2"/>
+    <rect x="8" y="8" width="112" height="22" rx="6" fill="#450a0a"/>
+    <text x="64" y="23" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10" font-weight="900" letter-spacing="1.2" text-anchor="middle">⚡ ZAPPED</text>
+    <text x="64" y="67" fill="#fca5a5" fill-opacity="0.65" font-family="system-ui, sans-serif" font-size="22" font-weight="900" letter-spacing="1.8" text-anchor="middle">MOON</text>
+    <line x1="18" y1="60" x2="110" y2="60" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Electric collision arc between Podium 2 & Podium 3 -->
+  <polyline points="240,134 275,154 298,140 330,158 388,134" fill="none" stroke="url(#lcZap)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="114" y="156" width="252" height="30" rx="15" fill="#1e1b0a" stroke="#fde047" stroke-width="1.8"/>
+  <text x="240" y="176" fill="#fde047" font-family="ui-monospace, monospace" font-size="11.5" font-weight="900" letter-spacing="1.6" text-anchor="middle">⚡ DUPLICATES CANCEL · 1 SURVIVES</text>
+
+  <!-- Bottom Vignette & Brand Strip -->
+  <rect x="0" y="206" width="480" height="94" fill="#06070f" fill-opacity="0.92"/>
+  <text x="26" y="250" fill="url(#lcTitle)" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="900" letter-spacing="3">LAST CLUE STANDING</text>
+  <text x="28" y="276" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" letter-spacing="1.7">3–10 PLAYERS  ·  CO-OP WORD  ·  13-CARD DECK</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="msNight" cx="50%" cy="18%" r="76%">
+      <stop offset="0%" stop-color="#28205c"/>
+      <stop offset="48%" stop-color="#0d0e24"/>
+      <stop offset="100%" stop-color="#050610"/>
+    </radialGradient>
+    <radialGradient id="msMoonGlow" cx="50%" cy="14%" r="36%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#msNight)"/>
+  <rect width="1920" height="1080" fill="url(#msMoonGlow)"/>
+  <!-- Distant Gothic Village Silhouette -->
+  <path d="M0 1080 L0 940 L120 940 L150 860 L185 940 L290 940 L310 820 L345 940 L480 950 L510 875 L540 950 L720 960 L820 960 L840 780 L870 960 L1080 960 L1110 845 L1145 960 L1320 950 L1360 880 L1400 950 L1610 940 L1650 820 L1695 940 L1820 935 L1920 940 L1920 1080 Z"
+        fill="#04050c" fill-opacity="0.72"/>
+  <!-- Warm Lantern Windows -->
+  <g fill="#fbbf24" fill-opacity="0.32">
+    <rect x="144" y="912" width="12" height="18" rx="3"/>
+    <rect x="319" y="886" width="14" height="22" rx="4"/>
+    <rect x="849" y="852" width="14" height="26" rx="5"/>
+    <rect x="1120" y="900" width="12" height="18" rx="3"/>
+    <rect x="1663" y="880" width="14" height="22" rx="4"/>
+  </g>
+</svg>
